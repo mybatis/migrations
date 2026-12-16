@@ -77,7 +77,7 @@
     <!-- Reproducible Builds -->
     <project.build.outputTimestamp>1783722995</project.build.outputTimestamp>
 
-    <argLine>-javaagent:${settings.localRepository}/com/github/hazendaz/jmockit/jmockit/${jmockit.version}/jmockit-${jmockit.version}.jar -javaagent:${settings.localRepository}/net/bytebuddy/byte-buddy-agent/${byte-buddy.version}/byte-buddy-agent-${byte-buddy.version}.jar</argLine>
+    <argLine>-javaagent:${com.github.hazendaz.jmockit:jmockit:jar} -javaagent:${net.bytebuddy:byte-buddy-agent:jar}</argLine>
   </properties>
 
   <dependencies>
@@ -194,6 +194,17 @@
                 <descriptor>${project.basedir}/src/main/assembly/bundle.xml</descriptor>
               </descriptors>
             </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>properties</goal>
+            </goals>
           </execution>
         </executions>
       </plugin>
