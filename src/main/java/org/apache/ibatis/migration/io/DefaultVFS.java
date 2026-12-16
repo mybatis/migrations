@@ -22,6 +22,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -145,7 +147,7 @@ public class DefaultVFS extends VFS {
         for (String child : children) {
           String resourcePath = path + "/" + child;
           resources.add(resourcePath);
-          URL childUrl = new URL(prefix + child);
+          URL childUrl = toURL(prefix + child);
           resources.addAll(list(childUrl, resourcePath));
         }
       }
@@ -230,7 +232,7 @@ public class DefaultVFS extends VFS {
     boolean continueLoop = true;
     while (continueLoop) {
       try {
-        url = new URL(url.getFile());
+        url = toURL(url.getFile());
         if (log.isLoggable(Level.FINER)) {
           log.log(Level.FINER, "Inner URL: " + url);
         }
@@ -256,7 +258,7 @@ public class DefaultVFS extends VFS {
 
     // Try to open and test it
     try {
-      URL testUrl = new URL(jarUrl.toString());
+      URL testUrl = toURL(jarUrl.toString());
       if (isJar(testUrl)) {
         return testUrl;
       }
@@ -289,6 +291,16 @@ public class DefaultVFS extends VFS {
       log.log(Level.FINER, "Not a JAR: " + jarUrl);
     }
     return null;
+  }
+
+  private URL toURL(String spec) throws MalformedURLException {
+    try {
+      return new URI(spec).toURL();
+    } catch (URISyntaxException | IllegalArgumentException e) {
+      MalformedURLException exception = new MalformedURLException(e.getMessage());
+      exception.initCause(e);
+      throw exception;
+    }
   }
 
   /**

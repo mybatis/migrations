@@ -24,6 +24,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.Reader;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
@@ -239,12 +240,9 @@ public abstract class BaseCommand implements Command {
         File[] files = localDriverPath.listFiles();
         if (files != null) {
           for (File file : files) {
-            String filename = file.getCanonicalPath();
-            if (!filename.startsWith("/")) {
-              filename = '/' + filename;
-            }
-            urlList.add(new URL("jar:file:" + filename + "!/"));
-            urlList.add(new URL("file:" + filename));
+            URI fileUri = Path.of(file.getCanonicalPath()).toUri();
+            urlList.add(new URI("jar:" + fileUri + "!/").toURL());
+            urlList.add(fileUri.toURL());
           }
         }
         URL[] urls = urlList.toArray(new URL[0]);
