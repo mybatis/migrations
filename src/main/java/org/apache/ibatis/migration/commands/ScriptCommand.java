@@ -23,7 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.StringTokenizer;
+import java.util.NoSuchElementException;
 
 import org.apache.ibatis.migration.Change;
 import org.apache.ibatis.migration.MigrationException;
@@ -45,12 +45,16 @@ public final class ScriptCommand extends BaseCommand {
       if (sparams == null || sparams.length < 1 || sparams[0] == null) {
         throw new MigrationException("The script command requires a range of versions from v1 - v2.");
       }
-      StringTokenizer parser = new StringTokenizer(sparams[0]);
-      int tokenCount = parser.countTokens();
+      String range = sparams[0].replaceAll("^[ \\t\\n\\r\\f]+|[ \\t\\n\\r\\f]+$", "");
+      String[] tokens = range.split("[ \\t\\n\\r\\f]+");
+      int tokenCount = range.isEmpty() ? 0 : tokens.length;
       boolean scriptPending = false;
       boolean scriptPendingUndo = false;
 
-      String firstToken = parser.nextToken();
+      if (tokenCount == 0) {
+        throw new NoSuchElementException("No token found");
+      }
+      String firstToken = tokens[0];
 
       if (tokenCount == 1 && firstToken.equals("pending")) {
         scriptPending = true;
@@ -61,7 +65,7 @@ public final class ScriptCommand extends BaseCommand {
       }
 
       BigDecimal v1 = scriptPending || scriptPendingUndo ? null : new BigDecimal(firstToken);
-      BigDecimal v2 = scriptPending || scriptPendingUndo ? null : new BigDecimal(parser.nextToken());
+      BigDecimal v2 = scriptPending || scriptPendingUndo ? null : new BigDecimal(tokens[1]);
 
       boolean undo;
       undo = scriptPendingUndo;

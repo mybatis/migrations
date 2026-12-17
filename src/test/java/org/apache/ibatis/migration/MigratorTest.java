@@ -366,7 +366,7 @@ class MigratorTest {
     File scriptPath = Path.of(basePath.getCanonicalPath(), "scripts").toFile();
     assertEquals(3, scriptPath.list().length);
 
-    File templatePath = File.createTempFile("customTemplate", "sql");
+    File templatePath = Files.createTempFile("customTemplate", "sql").toFile();
     try (PrintWriter writer = new PrintWriter(templatePath)) {
       writer.println("// ${description}");
     }
@@ -393,7 +393,7 @@ class MigratorTest {
     File scriptPath = Path.of(basePath.getCanonicalPath(), "scripts").toFile();
     assertEquals(3, scriptPath.list().length);
 
-    File templatePath = File.createTempFile("customTemplate", "sql");
+    File templatePath = Files.createTempFile("customTemplate", "sql").toFile();
     templatePath.createNewFile();
     Migrator.main(TestUtil.args("--path=" + basePath.getAbsolutePath(), "new", "test new migration", "--template="));
     assertEquals(4, scriptPath.list().length);

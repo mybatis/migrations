@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -45,7 +46,7 @@ class BaseCommandTest {
   @Test
   void testNonexistentFile() throws Exception {
     Path srcPath = TestUtil.getTempDir().toPath().resolve("NoSuchFile.sql");
-    File dest = File.createTempFile("Out", ".sql");
+    File dest = Files.createTempFile("Out", ".sql").toFile();
     dest.deleteOnExit();
     NoSuchFileException e = assertThrows(NoSuchFileException.class, () -> {
       BaseCommand.copyTemplate(srcPath.toFile(), dest, null);
@@ -56,7 +57,7 @@ class BaseCommandTest {
   @Test
   void testCopyResource() throws Exception {
     File src = Resources.getResourceAsFile("org/apache/ibatis/migration/commands/TestTemplate.sql");
-    File dest = File.createTempFile("Out", ".sql");
+    File dest = Files.createTempFile("Out", ".sql").toFile();
     dest.deleteOnExit();
     BaseCommand.copyTemplate(src, dest, null);
     assertTrue(contentOf(dest).contains("// ${var}"));
@@ -65,7 +66,7 @@ class BaseCommandTest {
   @Test
   void testCopyResourceWithVariables() throws Exception {
     File src = Resources.getResourceAsFile("org/apache/ibatis/migration/commands/TestTemplate.sql");
-    File dest = File.createTempFile("Out", ".sql");
+    File dest = Files.createTempFile("Out", ".sql").toFile();
     dest.deleteOnExit();
     Properties variables = new Properties();
     variables.put("var", "Some description");
@@ -75,13 +76,13 @@ class BaseCommandTest {
 
   @Test
   void testExternalFile() throws Exception {
-    File src = File.createTempFile("ExternalTemplate", ".sql");
+    File src = Files.createTempFile("ExternalTemplate", ".sql").toFile();
     src.deleteOnExit();
     try (PrintWriter writer = new PrintWriter(src)) {
       writer.println("// ${var}");
     }
 
-    File dest = File.createTempFile("Out", ".sql");
+    File dest = Files.createTempFile("Out", ".sql").toFile();
     dest.deleteOnExit();
     BaseCommand.copyTemplate(src, dest, null);
     assertTrue(contentOf(dest).contains("// ${var}"));
@@ -89,13 +90,13 @@ class BaseCommandTest {
 
   @Test
   void testExternalFileWithVariables() throws Exception {
-    File src = File.createTempFile("ExternalTemplate", ".sql");
+    File src = Files.createTempFile("ExternalTemplate", ".sql").toFile();
     src.deleteOnExit();
     try (PrintWriter writer = new PrintWriter(src)) {
       writer.println("// ${var}");
     }
 
-    File dest = File.createTempFile("Out", ".sql");
+    File dest = Files.createTempFile("Out", ".sql").toFile();
     dest.deleteOnExit();
     Properties variables = new Properties();
     variables.put("var", "Some description");
