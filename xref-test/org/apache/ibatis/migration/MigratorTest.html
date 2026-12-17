@@ -374,7 +374,7 @@
 <a class="jxr_linenumber" name="L366" href="#L366">366</a>     File scriptPath = Path.of(basePath.getCanonicalPath(), <span class="jxr_string">"scripts"</span>).toFile();
 <a class="jxr_linenumber" name="L367" href="#L367">367</a>     assertEquals(3, scriptPath.list().length);
 <a class="jxr_linenumber" name="L368" href="#L368">368</a> 
-<a class="jxr_linenumber" name="L369" href="#L369">369</a>     File templatePath = File.createTempFile(<span class="jxr_string">"customTemplate"</span>, <span class="jxr_string">"sql"</span>);
+<a class="jxr_linenumber" name="L369" href="#L369">369</a>     File templatePath = Files.createTempFile(<span class="jxr_string">"customTemplate"</span>, <span class="jxr_string">"sql"</span>).toFile();
 <a class="jxr_linenumber" name="L370" href="#L370">370</a>     <strong class="jxr_keyword">try</strong> (PrintWriter writer = <strong class="jxr_keyword">new</strong> PrintWriter(templatePath)) {
 <a class="jxr_linenumber" name="L371" href="#L371">371</a>       writer.println(<span class="jxr_string">"// ${description}"</span>);
 <a class="jxr_linenumber" name="L372" href="#L372">372</a>     }
@@ -401,7 +401,7 @@
 <a class="jxr_linenumber" name="L393" href="#L393">393</a>     File scriptPath = Path.of(basePath.getCanonicalPath(), <span class="jxr_string">"scripts"</span>).toFile();
 <a class="jxr_linenumber" name="L394" href="#L394">394</a>     assertEquals(3, scriptPath.list().length);
 <a class="jxr_linenumber" name="L395" href="#L395">395</a> 
-<a class="jxr_linenumber" name="L396" href="#L396">396</a>     File templatePath = File.createTempFile(<span class="jxr_string">"customTemplate"</span>, <span class="jxr_string">"sql"</span>);
+<a class="jxr_linenumber" name="L396" href="#L396">396</a>     File templatePath = Files.createTempFile(<span class="jxr_string">"customTemplate"</span>, <span class="jxr_string">"sql"</span>).toFile();
 <a class="jxr_linenumber" name="L397" href="#L397">397</a>     templatePath.createNewFile();
 <a class="jxr_linenumber" name="L398" href="#L398">398</a>     Migrator.main(TestUtil.args(<span class="jxr_string">"--path="</span> + basePath.getAbsolutePath(), <span class="jxr_string">"new"</span>, <span class="jxr_string">"test new migration"</span>, <span class="jxr_string">"--template="</span>));
 <a class="jxr_linenumber" name="L399" href="#L399">399</a>     assertEquals(4, scriptPath.list().length);
